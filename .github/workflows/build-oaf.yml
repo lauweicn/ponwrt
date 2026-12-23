@@ -50,6 +50,11 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+      - name: Patch pon_userspace rust include path
+        run: |
+          sed -i 's|include $(TOPDIR)/feeds/packages/lang/rust/rust-package.mk|include $(INCLUDE_DIR)/rust-package.mk|' feeds/pon_userspace/*/Makefile
+          grep -rn 'rust-package' feeds/pon_userspace/*/Makefile
+
       - name: Configure (TF only + OAF + nlbwmon)
         run: |
           sed -E 's/^(CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_[^=]+)=y/# \1 is not set/' \
