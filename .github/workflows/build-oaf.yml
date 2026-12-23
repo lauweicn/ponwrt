@@ -64,6 +64,11 @@ jobs:
           grep 'DEVICE_.*=y' /tmp/an7581-tf.config
           cat > /tmp/oaf.config <<'EOF'
           CONFIG_DEVEL=y
+          CONFIG_RUST_TOOLCHAINOPTS=y
+          CONFIG_RUST_TOOLCHAIN_PREBUILT=y
+          # CONFIG_RUST_TOOLCHAIN_NONE is not set
+          # CONFIG_KERNEL_RUST is not set
+          CONFIG_PACKAGE_libstd-rust=y
           CONFIG_CCACHE=y
           CONFIG_PACKAGE_luci-app-appfilter=y
           CONFIG_PACKAGE_luci-i18n-appfilter-zh-cn=y
@@ -76,6 +81,7 @@ jobs:
             /tmp/an7581-tf.config \
             configs/release.config /tmp/oaf.config > .config
           make defconfig
+          test "$(grep -cE 'CONFIG_(USE_RUST_TOOLCHAIN|RUST_TOOLCHAIN_PREBUILT|PACKAGE_libstd-rust)=y' .config)" = "3"
           grep -E 'CONFIG_PACKAGE_(luci-app-appfilter|appfilter|kmod-oaf|luci-app-nlbwmon|nlbwmon|tailscale)=y' .config
           test "$(grep -cE 'CONFIG_PACKAGE_(luci-app-appfilter|kmod-oaf|luci-app-nlbwmon|tailscale)=y' .config)" = "4"
 
