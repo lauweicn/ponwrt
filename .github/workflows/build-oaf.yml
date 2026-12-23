@@ -64,13 +64,15 @@ jobs:
           CONFIG_PACKAGE_luci-i18n-appfilter-zh-cn=y
           CONFIG_PACKAGE_luci-app-nlbwmon=y
           CONFIG_PACKAGE_luci-i18n-nlbwmon-zh-cn=y
+          CONFIG_PACKAGE_tailscale=y
+          CONFIG_PACKAGE_luci-app-tailscale-community=y
           EOF
           ./scripts/kconfig.pl + + \
             /tmp/an7581-tf.config \
             configs/release.config /tmp/oaf.config > .config
           make defconfig
-          grep -E 'CONFIG_PACKAGE_(luci-app-appfilter|appfilter|kmod-oaf|luci-app-nlbwmon|nlbwmon)=y' .config
-          test "$(grep -cE 'CONFIG_PACKAGE_(luci-app-appfilter|kmod-oaf|luci-app-nlbwmon)=y' .config)" = "3"
+          grep -E 'CONFIG_PACKAGE_(luci-app-appfilter|appfilter|kmod-oaf|luci-app-nlbwmon|nlbwmon|tailscale)=y' .config
+          test "$(grep -cE 'CONFIG_PACKAGE_(luci-app-appfilter|kmod-oaf|luci-app-nlbwmon|tailscale)=y' .config)" = "4"
 
       - name: Cache compiler output
         uses: actions/cache@v4
