@@ -102,14 +102,16 @@ jobs:
           CONFIG_PACKAGE_luci-app-nikki=y
           CONFIG_PACKAGE_luci-i18n-nikki-zh-cn=y
           CONFIG_PACKAGE_mihomo-meta=y
+          CONFIG_PACKAGE_luci-app-wol=y
+          CONFIG_PACKAGE_luci-i18n-wol-zh-cn=y
           EOF
           ./scripts/kconfig.pl + + \
             /tmp/an7581-tf.config \
             configs/release.config /tmp/oaf.config > .config
           make defconfig
           test "$(grep -cE 'CONFIG_(USE_RUST_TOOLCHAIN|RUST_TOOLCHAIN_PREBUILT|PACKAGE_libstd-rust)=y' .config)" = "3"
-          grep -E 'CONFIG_PACKAGE_(luci-app-appfilter|appfilter|kmod-oaf|luci-app-nlbwmon|nlbwmon|tailscale|wireguard-tools|luci-proto-wireguard|ddns-scripts-cloudflare|luci-app-ttyd|luci-app-banip|luci-app-nikki)=y' .config
-          test "$(grep -cE 'CONFIG_PACKAGE_(luci-app-appfilter|kmod-oaf|luci-app-nlbwmon|tailscale|wireguard-tools|luci-proto-wireguard|ddns-scripts-cloudflare|luci-app-ttyd|luci-app-banip|luci-app-nikki)=y' .config)" = "10"
+          grep -E 'CONFIG_PACKAGE_(luci-app-appfilter|appfilter|kmod-oaf|luci-app-nlbwmon|nlbwmon|tailscale|wireguard-tools|luci-proto-wireguard|ddns-scripts-cloudflare|luci-app-ttyd|luci-app-banip|luci-app-nikki|luci-app-wol)=y' .config
+          test "$(grep -cE 'CONFIG_PACKAGE_(luci-app-appfilter|kmod-oaf|luci-app-nlbwmon|tailscale|wireguard-tools|luci-proto-wireguard|ddns-scripts-cloudflare|luci-app-ttyd|luci-app-banip|luci-app-nikki|luci-app-wol)=y' .config)" = "11"
 
       - name: Cache compiler output
         uses: actions/cache@v4
